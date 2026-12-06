@@ -16,8 +16,17 @@ export default function decorate(block) {
         cell.classList.add('columns-image');
       } else {
         cell.classList.add('columns-content');
+        const content = cell.firstElementChild;
+        const eyebrow = content?.firstElementChild;
+        const heading = eyebrow?.nextElementSibling;
+        eyebrow?.classList.add('columns-eyebrow');
+        heading?.classList.add('columns-heading');
+
         const cta = cell.querySelector('p:last-child a');
-        if (cta) cta.classList.add('columns-cta');
+        if (cta) {
+          cta.classList.add('button', 'primary', 'columns-cta');
+          cta.parentElement?.classList.add('button-wrapper', 'columns-cta-wrapper');
+        }
       }
     });
 
