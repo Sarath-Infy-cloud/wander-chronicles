@@ -142,6 +142,16 @@
     ]
   },
   {
+    "id": "cards",
+    "fields": [
+      {
+        "component": "text",
+        "name": "regionHeading",
+        "label": "Region Heading"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -149,12 +159,6 @@
         "valueType": "string",
         "name": "image",
         "label": "Card Image"
-      },
-      {
-        "component": "text",
-        "name": "imageAlt",
-        "label": "Image Alt Text",
-        "valueType": "string"
       },
       {
         "component": "text",
@@ -175,16 +179,9 @@
         "valueType": "string"
       },
       {
-        "component": "text",
-        "name": "ctaText",
-        "label": "Button Text",
-        "valueType": "string"
-      },
-      {
-        "component": "text",
-        "name": "ctaLink",
-        "label": "Button Link",
-        "valueType": "string"
+        "component": "aem-content",
+        "name": "link",
+        "label": "Link"
       }
     ]
   },
