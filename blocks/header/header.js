@@ -4,6 +4,28 @@ import { loadFragment } from '../fragment/fragment.js';
 
 const textFieldSelector = 'p, h1, h2, h3, h4, h5, h6, span, div';
 
+function getFieldCell(row) {
+  return row?.firstElementChild;
+}
+
+function getFieldText(row) {
+  return getFieldCell(row)?.textContent.trim() || '';
+}
+
+function getFieldHref(row) {
+  const cell = getFieldCell(row);
+  return cell?.querySelector('a')?.getAttribute('href') || getFieldText(row);
+}
+
+function getFieldImage(row) {
+  const cell = getFieldCell(row);
+  const image = cell?.querySelector('picture img, img');
+  return {
+    image,
+    picture: image?.closest('picture'),
+  };
+}
+
 function hasValidHref(href) {
   const value = href?.trim();
   if (!value || value === '#') return false;
@@ -28,20 +50,30 @@ function getTextFields(fragment) {
   });
 }
 
-/**
- * Loads and decorates the site header from the shared fragment.
- * @param {Element} block The header block element
- */
-export default async function decorate(block) {
-  const navMeta = getMetadata('nav');
-  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
-  const fragment = await loadFragment(navPath);
-
-  if (!fragment) {
-    // eslint-disable-next-line no-console
-    console.warn(`Unable to load the header fragment at ${navPath}`);
-    block.replaceChildren();
-    return;
+function getHeaderFields(fragment) {
+  const authoredHeader = fragment.querySelector('.header-fields');
+  if (authoredHeader) {
+    const [
+      logoImageRow,
+      logoTextRow,
+      logoLinkRow,
+      utilityRow,
+    ] = authoredHeader.children;
+    const { image: logoImage, picture: logoPicture } = getFieldImage(logoImageRow);
+    const utilityLinkElement = getFieldCell(utilityRow)?.querySelector('a');
+    return {
+      logoImage,
+      logoPicture,
+      logoText: getFieldText(logoTextRow),
+      logoHref: getFieldHref(logoLinkRow),
+      utilityLabel: utilityLinkElement?.textContent.trim() || '',
+      utilityHref: utilityLinkElement?.getAttribute('href') || '',
+      logoImageRow,
+      logoTextRow,
+      logoLinkRow,
+      utilityRow,
+      utilityLinkElement,
+    };
   }
 
   const logoImage = fragment.querySelector('picture img, img');
@@ -53,56 +85,102 @@ export default async function decorate(block) {
     ? imageLink
     : links[0];
   const utilityAction = links.find((link) => link !== logoLink);
-  const [logoTextField, ...additionalTextFields] = getTextFields(fragment);
-  let utilityLabelField = null;
-  if (additionalTextFields.length) {
-    [utilityLabelField] = additionalTextFields.slice(-1);
+  const [logoTextRow, ...additionalTextRows] = getTextFields(fragment);
+  let utilityLabelRow = null;
+  if (additionalTextRows.length) {
+    [utilityLabelRow] = additionalTextRows.slice(-1);
   } else if (logoImage && utilityAction) {
-    utilityLabelField = logoTextField;
+    utilityLabelRow = logoTextRow;
   }
-  const logoText = logoTextField?.textContent.trim() || logoLink?.textContent.trim() || '';
-  const utilityLabel = utilityLabelField?.textContent.trim()
-    || utilityAction?.getAttribute('aria-label')?.trim()
-    || utilityAction?.title?.trim()
-    || utilityAction?.textContent.trim()
-    || '';
+
+  return {
+    logoImage,
+    logoPicture: logoImage?.closest('picture'),
+    logoText: logoTextRow?.textContent.trim() || logoLink?.textContent.trim() || '',
+    logoHref: logoLink?.getAttribute('href') || '',
+    utilityLabel: utilityLabelRow?.textContent.trim()
+      || utilityAction?.getAttribute('aria-label')?.trim()
+      || utilityAction?.title?.trim()
+      || utilityAction?.textContent.trim()
+      || '',
+    utilityHref: utilityAction?.getAttribute('href') || '',
+    logoLinkElement: logoLink,
+    utilityLinkElement: utilityAction,
+    logoTextRow,
+    utilityLabelRow,
+  };
+}
+
+/**
+ * Loads and decorates the site header from the shared fragment.
+ * @param {Element} block The header block element
+ */
+export default async function decorate(block) {
+  if (block.closest('main')) {
+    block.classList.add('header-fields');
+    return;
+  }
+
+  const navMeta = getMetadata('nav');
+  const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
+  const fragment = await loadFragment(navPath);
+
+  if (!fragment) {
+    // eslint-disable-next-line no-console
+    console.warn(`Unable to load the header fragment at ${navPath}`);
+    block.replaceChildren();
+    return;
+  }
+
+  const fields = getHeaderFields(fragment);
 
   const headerContent = document.createElement('div');
   headerContent.className = 'header-inner';
   const brand = document.createElement('div');
   brand.className = 'header-brand';
 
-  const logoHref = logoLink?.getAttribute('href');
-  const isLogoLinkValid = hasValidHref(logoHref);
-  const logo = isLogoLinkValid ? logoLink : document.createElement('div');
+  const isLogoLinkValid = hasValidHref(fields.logoHref);
+  const logo = isLogoLinkValid
+    ? fields.logoLinkElement || document.createElement('a')
+    : document.createElement('div');
   logo.classList.add('header-logo');
   if (isLogoLinkValid) {
+    logo.setAttribute('href', fields.logoHref);
     logo.classList.add('header-logo-link');
     logo.classList.remove('button', 'primary', 'secondary');
   }
 
-  if (logoImage) {
-    const logoMedia = logoImage.closest('picture') || logoImage;
-    if (!logoImage.alt.trim()) logoImage.alt = logoText || logoLink?.title || 'Home';
-    moveInstrumentation(logoImage, logo);
-    if (logoTextField) moveInstrumentation(logoTextField, logo);
+  if (fields.logoImage) {
+    const logoMedia = fields.logoPicture || fields.logoImage;
+    if (!fields.logoImage.alt.trim()) {
+      fields.logoImage.alt = fields.logoText || logo.title || 'Home';
+    }
+    if (fields.logoImageRow) moveInstrumentation(fields.logoImageRow, logo);
+    if (fields.logoTextRow) moveInstrumentation(fields.logoTextRow, logo);
+    if (fields.logoLinkRow) moveInstrumentation(fields.logoLinkRow, logo);
     logo.replaceChildren(logoMedia);
-  } else if (logoText) {
+  } else if (fields.logoText) {
     const logoTextElement = document.createElement('span');
     logoTextElement.className = 'header-logo-text';
-    logoTextElement.textContent = logoText;
-    if (logoTextField) moveInstrumentation(logoTextField, logoTextElement);
+    logoTextElement.textContent = fields.logoText;
+    if (fields.logoTextRow) moveInstrumentation(fields.logoTextRow, logoTextElement);
+    if (fields.logoImageRow) moveInstrumentation(fields.logoImageRow, logo);
+    if (fields.logoLinkRow) moveInstrumentation(fields.logoLinkRow, logo);
     logo.replaceChildren(logoTextElement);
   }
 
   if (logo.childNodes.length) brand.append(logo);
   if (brand.childNodes.length) headerContent.append(brand);
 
-  if (utilityAction && hasValidHref(utilityAction.getAttribute('href')) && utilityLabel) {
+  if (hasValidHref(fields.utilityHref) && fields.utilityLabel) {
+    const utilityAction = fields.utilityLinkElement || document.createElement('a');
+    utilityAction.setAttribute('href', fields.utilityHref);
     utilityAction.classList.remove('button', 'primary', 'secondary');
     utilityAction.classList.add('header-utility-link');
-    utilityAction.textContent = utilityLabel;
-    if (utilityLabelField) moveInstrumentation(utilityLabelField, utilityAction);
+    utilityAction.textContent = fields.utilityLabel;
+    if (fields.utilityRow) moveInstrumentation(fields.utilityRow, utilityAction);
+    if (fields.utilityLabelRow) moveInstrumentation(fields.utilityLabelRow, utilityAction);
+    if (fields.utilityUrlRow) moveInstrumentation(fields.utilityUrlRow, utilityAction);
     headerContent.append(utilityAction);
   }
 
