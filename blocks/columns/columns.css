@@ -66,12 +66,27 @@
 }
 
 .columns .columns-heading {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   color: var(--text-color);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-m);
   font-weight: 600;
   line-height: 1.25;
+}
+
+.columns .columns-description {
+  margin: 0 0 12px;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.55;
+}
+
+.columns .columns-description p {
+  margin: 0 0 10px;
+}
+
+.columns .columns-description p:last-child {
+  margin-bottom: 0;
 }
 
 .columns .columns-content > div > :first-child {

@@ -17,15 +17,19 @@ export default function decorate(block) {
       } else {
         cell.classList.add('columns-content');
         const content = cell.firstElementChild;
-        const eyebrow = content?.firstElementChild;
-        const heading = eyebrow?.nextElementSibling;
+        const cta = content?.querySelector('p:last-child a');
+        const ctaWrapper = cta?.closest('p');
+        const textElements = [...(content?.children || [])]
+          .filter((element) => !ctaWrapper || !element.contains(ctaWrapper));
+
+        const [eyebrow, heading, ...description] = textElements;
         eyebrow?.classList.add('columns-eyebrow');
         heading?.classList.add('columns-heading');
+        description.forEach((element) => element.classList.add('columns-description'));
 
-        const cta = cell.querySelector('p:last-child a');
         if (cta) {
           cta.classList.add('button', 'primary', 'columns-cta');
-          cta.parentElement?.classList.add('button-wrapper', 'columns-cta-wrapper');
+          ctaWrapper?.classList.add('button-wrapper', 'columns-cta-wrapper');
         }
       }
     });
