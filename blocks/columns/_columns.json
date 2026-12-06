@@ -21,18 +21,54 @@
       "id": "columns",
       "fields": [
         {
-          "component": "text",
-          "valueType": "number",
-          "name": "columns",
-          "value": "",
-          "label": "Columns"
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",  
+          "label": "Destination Image",
+          "multi":false
         },
         {
           "component": "text",
-          "valueType": "number",
-          "name": "rows",
+          "valueType": "string",
+          "name": "imageAlt",
           "value": "",
-          "label": "Rows"
+          "label": "Image Alternative Text"
+        },
+        {
+           "component": "text",
+          "valueType": "string",
+          "name": "eyebrow",
+          "value": "",
+          "label": "Eyebrow"
+
+        },
+        { 
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Main Heading"
+        },
+        {
+           "component": "richtext",
+          "valueType": "string",
+          "name": "description",
+          "value": "",
+          "label": "Description"
+        },
+        {
+           "component": "text",
+          "valueType": "string",
+          "name": "ctaText",
+          "value": "",
+          "label": "Button Text"
+        },
+        {
+           "component": "text",
+          "valueType": "string",
+          "name": "ctaLink",
+          "value": "",
+          "label": "Button Link"
         }
       ]
     }
