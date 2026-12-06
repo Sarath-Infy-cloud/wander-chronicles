@@ -23,9 +23,9 @@
         {
           "component": "reference",
           "valueType": "string",
-          "name": "image",  
+          "name": "image",
           "label": "Destination Image",
-          "multi":false
+          "multi": false
         },
         {
           "component": "text",
@@ -35,59 +35,41 @@
           "label": "Image Alternative Text"
         },
         {
-           "component": "text",
-          "valueType": "string",
-          "name": "eyebrow",
-          "value": "",
-          "label": "Eyebrow"
-
-        },
-        { 
           "component": "text",
           "valueType": "string",
-          "name": "title",
+          "name": "content_eyebrow",
+          "value": "",
+          "label": "Eyebrow"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_title",
           "value": "",
           "label": "Main Heading"
         },
         {
-           "component": "richtext",
+          "component": "richtext",
           "valueType": "string",
-          "name": "description",
+          "name": "content_description",
           "value": "",
           "label": "Description"
         },
         {
-           "component": "text",
-          "valueType": "string",
-          "name": "ctaText",
-          "value": "",
-          "label": "Button Text"
-        },
-        {
-           "component": "text",
-          "valueType": "string",
-          "name": "ctaLink",
+          "component": "aem-content",
+          "name": "content_cta",
           "value": "",
           "label": "Button Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_ctaText",
+          "value": "",
+          "label": "Button Text"
         }
       ]
     }
   ],
-  "filters": [
-    {
-      "id": "columns",
-      "components": [
-        "column"
-      ]
-    },
-    {
-      "id": "column",
-      "components": [
-        "text",
-        "image",
-        "button",
-        "title"
-      ]
-    }
-  ]
+  "filters": []
 }

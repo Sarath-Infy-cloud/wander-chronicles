@@ -180,91 +180,36 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "eyebrow",
+        "name": "content_eyebrow",
         "value": "",
         "label": "Eyebrow"
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "title",
+        "name": "content_title",
         "value": "",
         "label": "Main Heading"
       },
       {
         "component": "richtext",
         "valueType": "string",
-        "name": "description",
+        "name": "content_description",
         "value": "",
         "label": "Description"
       },
       {
-        "component": "text",
-        "valueType": "string",
-        "name": "ctaText",
-        "value": "",
-        "label": "Button Text"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "ctaLink",
+        "component": "aem-content",
+        "name": "content_cta",
         "value": "",
         "label": "Button Link"
-      }
-    ]
-  },
-  {
-    "id": "columns",
-    "fields": [
-      {
-        "component": "reference",
-        "valueType": "string",
-        "name": "image",
-        "label": "Destination Image",
-        "multi": false
       },
       {
         "component": "text",
         "valueType": "string",
-        "name": "imageAlt",
-        "value": "",
-        "label": "Image Alternative Text"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "eyebrow",
-        "value": "",
-        "label": "Eyebrow"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "title",
-        "value": "",
-        "label": "Main Heading"
-      },
-      {
-        "component": "richtext",
-        "valueType": "string",
-        "name": "description",
-        "value": "",
-        "label": "Description"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "ctaText",
+        "name": "content_ctaText",
         "value": "",
         "label": "Button Text"
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "ctaLink",
-        "value": "",
-        "label": "Button Link"
       }
     ]
   },
