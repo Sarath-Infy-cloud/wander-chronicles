@@ -1,0 +1,28 @@
+{
+  "definitions": [
+    {
+      "title": "Column Cards",
+      "id": "column-cards",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Column Cards",
+              "filter": "column-cards"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [],
+  "filters": [
+    {
+      "id": "column-cards",
+      "components": [
+        "column-card"
+      ]
+    }
+  ]
+}

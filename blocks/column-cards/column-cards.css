@@ -1,0 +1,55 @@
+.column-cards .column-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.column-cards .column-cards-card {
+  min-width: 0;
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+}
+
+.column-cards .column-cards-image {
+  line-height: 0;
+}
+
+.column-cards .column-cards-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.column-cards .column-cards-content {
+  padding: 16px;
+}
+
+.column-cards .column-cards-content > div > :first-child {
+  margin-top: 0;
+}
+
+.column-cards .column-cards-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2.4em;
+  padding: 0.5em 1.2em;
+  background-color: var(--text-color);
+  color: var(--background-color);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.column-cards .column-cards-cta:hover,
+.column-cards .column-cards-cta:focus-visible {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  text-decoration: underline;
+}
+
+.column-cards .column-cards-cta:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 3px;
+}
