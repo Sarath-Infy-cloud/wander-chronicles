@@ -1,18 +1,28 @@
-export default function decorate(block) {
-  const cols = [...block.firstElementChild.children];
-  block.classList.add(`columns-${cols.length}-cols`);
+import { moveInstrumentation } from '../../scripts/scripts.js';
 
-  // setup image columns
+export default function decorate(block) {
+  const grid = document.createElement('div');
+  grid.className = 'columns-grid';
+
   [...block.children].forEach((row) => {
-    [...row.children].forEach((col) => {
-      const pic = col.querySelector('picture');
-      if (pic) {
-        const picWrapper = pic.closest('div');
-        if (picWrapper && picWrapper.children.length === 1) {
-          // picture is only content in column
-          picWrapper.classList.add('columns-img-col');
-        }
+    const card = document.createElement('article');
+    card.className = 'columns-card';
+    moveInstrumentation(row, card);
+
+    while (row.firstElementChild) card.append(row.firstElementChild);
+
+    [...card.children].forEach((cell) => {
+      if (cell.querySelector('picture')) {
+        cell.classList.add('columns-image');
+      } else {
+        cell.classList.add('columns-content');
+        const cta = cell.querySelector('p:last-child a');
+        if (cta) cta.classList.add('columns-cta');
       }
     });
+
+    grid.append(card);
   });
+
+  block.replaceChildren(grid);
 }

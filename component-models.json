@@ -161,13 +161,13 @@
     ]
   },
   {
-    "id": "column-card",
+    "id": "column",
     "fields": [
       {
         "component": "reference",
         "valueType": "string",
         "name": "image",
-        "label": "Destination Image",
+        "label": "Image",
         "multi": false
       },
       {
@@ -175,7 +175,7 @@
         "valueType": "string",
         "name": "imageAlt",
         "value": "",
-        "label": "Image Alternative Text"
+        "label": "Alt text"
       },
       {
         "component": "text",
@@ -189,27 +189,7 @@
         "valueType": "string",
         "name": "content_title",
         "value": "",
-        "label": "Main Heading"
-      },
-      {
-        "component": "select",
-        "name": "content_titleType",
-        "label": "Heading level",
-        "value": "h2",
-        "options": [
-          {
-            "name": "h2",
-            "value": "h2"
-          },
-          {
-            "name": "h3",
-            "value": "h3"
-          },
-          {
-            "name": "h4",
-            "value": "h4"
-          }
-        ]
+        "label": "Main heading"
       },
       {
         "component": "richtext",
@@ -221,15 +201,14 @@
       {
         "component": "aem-content",
         "name": "content_cta",
-        "value": "",
-        "label": "Button Link"
+        "label": "Button link"
       },
       {
         "component": "text",
         "valueType": "string",
         "name": "content_ctaText",
         "value": "",
-        "label": "Button Text"
+        "label": "Button text"
       }
     ]
   },

@@ -15,7 +15,6 @@
       "hero",
       "cards",
       "columns",
-      "column-cards",
       "fragment"
     ]
   },
@@ -26,9 +25,9 @@
     ]
   },
   {
-    "id": "column-cards",
+    "id": "columns",
     "components": [
-      "column-card"
+      "column"
     ]
   }
 ]

@@ -1,33 +1,55 @@
-.columns > div {
-  display: flex;
-  flex-direction: column;
+.columns .columns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
 }
 
-.columns img {
-  width: 100%;
+.columns .columns-card {
+  min-width: 0;
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
 }
 
-.columns > div > div {
-  order: 1;
+.columns .columns-image {
+  line-height: 0;
 }
 
-.columns > div > .columns-img-col {
-  order: 0;
-}
-
-.columns > div > .columns-img-col img {
+.columns .columns-image img {
   display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-@media (width >= 900px) {
-  .columns > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
-  }
+.columns .columns-content {
+  padding: 16px;
+}
 
-  .columns > div > div {
-    flex: 1;
-    order: unset;
-  }
+.columns .columns-content > div > :first-child {
+  margin-top: 0;
+}
+
+.columns .columns-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2.4em;
+  padding: 0.5em 1.2em;
+  background-color: var(--text-color);
+  color: var(--background-color);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.columns .columns-cta:hover,
+.columns .columns-cta:focus-visible {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  text-decoration: underline;
+}
+
+.columns .columns-cta:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 3px;
 }
