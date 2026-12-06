@@ -1,6 +1,7 @@
 .columns .columns-grid {
   display: grid;
   grid-template-columns: 1fr;
+  grid-auto-rows: 1fr;
   gap: 20px;
 }
 
@@ -11,7 +12,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid #dadada;
-  border-radius: 12px;
+  border-radius: 16px;
   background-color: var(--background-color);
   box-shadow: 0 2px 8px rgb(19 19 19 / 8%);
   transition: box-shadow 200ms ease, transform 200ms ease;
@@ -69,7 +70,7 @@
   margin: 0 0 16px;
   color: var(--text-color);
   font-family: var(--heading-font-family);
-  font-size: var(--heading-font-size-m);
+  font-size: var(--heading-font-size-l);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -98,6 +99,22 @@
   padding-top: 16px;
 }
 
+.columns .columns-cta {
+  box-shadow: 0 2px 6px rgb(19 19 19 / 12%);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.columns .columns-cta:hover,
+.columns .columns-cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgb(19 19 19 / 20%);
+}
+
+.columns .columns-cta:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 3px;
+}
+
 @media (width >= 600px) {
   .columns .columns-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -113,7 +130,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .columns .columns-card,
-  .columns .columns-image img {
+  .columns .columns-image img,
+  .columns .columns-cta {
     transition: none;
+  }
+
+  .columns .columns-card:hover,
+  .columns .columns-card:focus-within,
+  .columns .columns-cta:hover,
+  .columns .columns-cta:focus-visible {
+    transform: none;
   }
 }

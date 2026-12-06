@@ -16,7 +16,7 @@ export default function decorate(block) {
         cell.classList.add('columns-image');
       } else {
         cell.classList.add('columns-content');
-        const content = cell.firstElementChild;
+        const content = cell.firstElementChild || cell;
         const cta = content?.querySelector('p:last-child a');
         const ctaWrapper = cta?.closest('p');
         const textElements = [...(content?.children || [])]
