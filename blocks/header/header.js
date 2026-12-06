@@ -60,19 +60,31 @@ function getHeaderFields(fragment) {
       utilityRow,
     ] = authoredHeader.children;
     const { image: logoImage, picture: logoPicture } = getFieldImage(logoImageRow);
-    const utilityLinkElement = getFieldCell(utilityRow)?.querySelector('a');
+    const utilityCell = getFieldCell(utilityRow);
+    const utilityLinkElement = utilityCell?.querySelector('a');
+    const utilityTextFields = utilityCell ? getTextFields(utilityCell) : [];
+    const utilityUrlField = utilityTextFields.find((field) => (
+      hasValidHref(field.textContent.trim())
+    ));
+    const utilityLabelRow = utilityTextFields.find((field) => field !== utilityUrlField);
     return {
       logoImage,
       logoPicture,
       logoText: getFieldText(logoTextRow),
       logoHref: getFieldHref(logoLinkRow),
-      utilityLabel: utilityLinkElement?.textContent.trim() || '',
-      utilityHref: utilityLinkElement?.getAttribute('href') || '',
+      utilityLabel: utilityLinkElement?.textContent.trim()
+        || utilityLabelRow?.textContent.trim()
+        || '',
+      utilityHref: utilityLinkElement?.getAttribute('href')
+        || utilityUrlField?.textContent.trim()
+        || '',
       logoImageRow,
       logoTextRow,
       logoLinkRow,
       utilityRow,
       utilityLinkElement,
+      utilityLabelRow,
+      utilityUrlRow: utilityLinkElement ? null : utilityUrlField,
     };
   }
 
@@ -150,24 +162,30 @@ export default async function decorate(block) {
     logo.classList.remove('button', 'primary', 'secondary');
   }
 
+  const logoContent = document.createDocumentFragment();
   if (fields.logoImage) {
     const logoMedia = fields.logoPicture || fields.logoImage;
     if (!fields.logoImage.alt.trim()) {
-      fields.logoImage.alt = fields.logoText || logo.title || 'Home';
+      fields.logoImage.alt = fields.logoText ? '' : logo.title || 'Home';
     }
     if (fields.logoImageRow) moveInstrumentation(fields.logoImageRow, logo);
-    if (fields.logoTextRow) moveInstrumentation(fields.logoTextRow, logo);
-    if (fields.logoLinkRow) moveInstrumentation(fields.logoLinkRow, logo);
-    logo.replaceChildren(logoMedia);
-  } else if (fields.logoText) {
+    logoContent.append(logoMedia);
+  } else if (fields.logoImageRow) {
+    moveInstrumentation(fields.logoImageRow, logo);
+  }
+
+  if (fields.logoText) {
     const logoTextElement = document.createElement('span');
     logoTextElement.className = 'header-logo-text';
     logoTextElement.textContent = fields.logoText;
     if (fields.logoTextRow) moveInstrumentation(fields.logoTextRow, logoTextElement);
-    if (fields.logoImageRow) moveInstrumentation(fields.logoImageRow, logo);
-    if (fields.logoLinkRow) moveInstrumentation(fields.logoLinkRow, logo);
-    logo.replaceChildren(logoTextElement);
+    logoContent.append(logoTextElement);
   }
+
+  if (fields.logoLinkRow) {
+    moveInstrumentation(fields.logoLinkRow, logo);
+  }
+  logo.replaceChildren(logoContent);
 
   if (logo.childNodes.length) brand.append(logo);
   if (brand.childNodes.length) headerContent.append(brand);
