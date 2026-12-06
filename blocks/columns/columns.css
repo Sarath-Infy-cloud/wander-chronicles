@@ -51,7 +51,7 @@
   padding: 20px;
 }
 
-.columns .columns-content > div {
+.columns .columns-content-inner {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -90,7 +90,7 @@
   margin-bottom: 0;
 }
 
-.columns .columns-content > div > :first-child {
+.columns .columns-content-inner > :first-child {
   margin-top: 0;
 }
 

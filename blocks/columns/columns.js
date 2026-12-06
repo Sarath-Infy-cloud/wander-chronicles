@@ -30,20 +30,51 @@ export default function decorate(block) {
 
     if (contentCell) {
       contentCell.classList.add('columns-content');
-      const content = contentCell.firstElementChild || contentCell;
-      const cta = content.querySelector('p:last-child a');
-      const ctaWrapper = cta?.closest('p');
-      const textElements = [...content.children]
-        .filter((element) => !ctaWrapper || !element.contains(ctaWrapper));
+      const content = document.createElement('div');
+      content.className = 'columns-content-inner';
+      while (contentCell.firstChild) content.append(contentCell.firstChild);
+      contentCell.append(content);
 
-      const [eyebrow, heading, ...description] = textElements;
-      eyebrow?.classList.add('columns-eyebrow');
-      heading?.classList.add('columns-heading');
-      description.forEach((element) => element.classList.add('columns-description'));
+      const paragraphs = [...content.querySelectorAll('p')];
+      const links = [...content.querySelectorAll('a')];
+      const cta = links[links.length - 1];
+      let ctaWrapper = cta?.closest('p');
 
       if (cta) {
+        const ctaIndex = paragraphs.indexOf(ctaWrapper);
+        const ctaLabel = ctaWrapper
+          ? paragraphs.slice(ctaIndex + 1)
+            .find((paragraph) => !paragraph.querySelector('a') && paragraph.textContent.trim())
+          : null;
+
+        if (ctaLabel) {
+          cta.textContent = ctaLabel.textContent.trim();
+          moveInstrumentation(ctaLabel, cta);
+          ctaLabel.remove();
+        }
+
         cta.classList.add('button', 'primary', 'columns-cta');
-        ctaWrapper?.classList.add('button-wrapper', 'columns-cta-wrapper');
+        if (!ctaWrapper) {
+          ctaWrapper = document.createElement('p');
+          cta.before(ctaWrapper);
+          ctaWrapper.append(cta);
+        }
+        ctaWrapper.classList.add('button-wrapper', 'columns-cta-wrapper');
+        if (ctaWrapper.parentElement !== content) content.append(ctaWrapper);
+      }
+
+      const textElements = [...content.querySelectorAll('p')]
+        .filter((paragraph) => paragraph !== ctaWrapper);
+      const [eyebrow, authoredHeading, ...description] = textElements;
+      eyebrow?.classList.add('columns-eyebrow');
+      description.forEach((paragraph) => paragraph.classList.add('columns-description'));
+
+      if (authoredHeading) {
+        const heading = document.createElement('h3');
+        heading.className = 'columns-heading';
+        moveInstrumentation(authoredHeading, heading);
+        while (authoredHeading.firstChild) heading.append(authoredHeading.firstChild);
+        authoredHeading.replaceWith(heading);
       }
     }
 
