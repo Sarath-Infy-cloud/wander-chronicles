@@ -8,6 +8,11 @@ export default function decorate(block) {
     block.closest('.section')?.classList.add('columns-showcase-section');
   }
 
+  const section = block.closest('.section');
+  const hasSectionHeading = [...(section?.children || [])].some((child) => (
+    child.classList.contains('default-content-wrapper') && child.querySelector('h2')
+  ));
+  const cardHeadingTag = hasSectionHeading ? 'h3' : 'h2';
   const grid = document.createElement('div');
   grid.className = 'columns-grid';
 
@@ -77,7 +82,7 @@ export default function decorate(block) {
       description.forEach((paragraph) => paragraph.classList.add('columns-description'));
 
       if (authoredHeading) {
-        const heading = document.createElement('h3');
+        const heading = document.createElement(cardHeadingTag);
         heading.className = 'columns-heading';
         moveInstrumentation(authoredHeading, heading);
         while (authoredHeading.firstChild) heading.append(authoredHeading.firstChild);

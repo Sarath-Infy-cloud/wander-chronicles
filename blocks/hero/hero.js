@@ -84,7 +84,9 @@ export default function decorate(block) {
 
   const titleText = getFieldText(titleRow);
   if (titleText) {
-    const title = document.createElement('h1');
+    const main = block.closest('main');
+    const titleTag = !main || main.querySelector('.hero') === block ? 'h1' : 'h2';
+    const title = document.createElement(titleTag);
     title.className = 'hero-title';
     moveInstrumentation(titleRow, title);
     title.textContent = titleText;

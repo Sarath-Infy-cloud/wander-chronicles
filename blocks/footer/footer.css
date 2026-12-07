@@ -30,15 +30,15 @@ footer .footer h4 {
   color: var(--background-color);
 }
 
-footer .footer-inner > .section:first-child h1,
-footer .footer-inner > .section:first-child h2 {
+footer .footer-inner > .section:first-child .footer-brand-title {
+  margin: 0 0 var(--space-4);
+  color: var(--background-color);
   font-family: var(--heading-font-family);
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 500;
   line-height: 1.05;
 }
 
-footer .footer-inner > .section:not(:first-child) h1,
 footer .footer-inner > .section:not(:first-child) h2 {
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-xs);

@@ -109,6 +109,34 @@ export function decorateButtons(main) {
   });
 }
 
+function replaceElementTag(element, tagName) {
+  const replacement = document.createElement(tagName);
+  moveAttributes(element, replacement);
+  while (element.firstChild) replacement.append(element.firstChild);
+  element.replaceWith(replacement);
+  return replacement;
+}
+
+function normalizeSectionHeadings(main) {
+  [...main.children]
+    .filter((section) => section.classList.contains('section'))
+    .forEach((section) => {
+      const wrapper = [...section.children]
+        .find((child) => child.classList.contains('default-content-wrapper'));
+      if (!wrapper) return;
+
+      const headings = [...wrapper.children]
+        .filter((child) => child.tagName === 'H1');
+      if (headings.length > 1) {
+        const eyebrow = replaceElementTag(headings[0], 'p');
+        eyebrow.classList.add('section-eyebrow');
+        headings.slice(1).forEach((heading) => replaceElementTag(heading, 'h2'));
+      } else if (headings.length === 1) {
+        replaceElementTag(headings[0], 'h2');
+      }
+    });
+}
+
 /**
  * Decorates the main element.
  * @param {Element} main The main element
@@ -118,6 +146,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  normalizeSectionHeadings(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

@@ -1,5 +1,21 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { moveInstrumentation } from '../../scripts/scripts.js';
 import { loadFragment } from '../fragment/fragment.js';
+
+function normalizeFooterHeadings(footer) {
+  const sections = [...footer.children]
+    .filter((child) => child.classList.contains('section'));
+
+  sections.forEach((section, index) => {
+    section.querySelectorAll('h1').forEach((heading) => {
+      const title = document.createElement(index === 0 ? 'p' : 'h2');
+      if (index === 0) title.className = 'footer-brand-title';
+      moveInstrumentation(heading, title);
+      while (heading.firstChild) title.append(heading.firstChild);
+      heading.replaceWith(title);
+    });
+  });
+}
 
 /**
  * loads and decorates the footer
@@ -21,6 +37,7 @@ export default async function decorate(block) {
   const footer = document.createElement('div');
   footer.className = 'footer-inner';
   while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
+  normalizeFooterHeadings(footer);
 
   block.replaceChildren(footer);
 }

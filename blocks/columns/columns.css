@@ -68,7 +68,7 @@
 
 .columns .columns-heading {
   margin: 0 0 var(--space-4);
-  color: var(--heading-color);
+  color: var(--primary-color);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-l);
   font-weight: 500;
