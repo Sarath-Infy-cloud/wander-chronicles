@@ -11,10 +11,16 @@ export default async function decorate(block) {
   const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
   const fragment = await loadFragment(footerPath);
 
-  // decorate footer DOM
-  block.textContent = '';
+  if (!fragment) {
+    // eslint-disable-next-line no-console
+    console.warn(`Unable to load the footer fragment at ${footerPath}`);
+    block.replaceChildren();
+    return;
+  }
+
   const footer = document.createElement('div');
+  footer.className = 'footer-inner';
   while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
 
-  block.append(footer);
+  block.replaceChildren(footer);
 }

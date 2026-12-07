@@ -1,33 +1,29 @@
 header.header-container {
-  height: auto;
   min-height: var(--nav-height);
 }
 
 header .header {
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
+  position: relative;
+  z-index: 10;
   min-height: var(--nav-height);
-  border-bottom: 1px solid var(--light-color);
-  background-color: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(110deg, var(--surface-color), var(--background-color));
 }
 
 header .header-inner {
-  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: var(--space-5);
   width: 100%;
-  max-width: 1264px;
+  max-width: var(--content-width);
   min-height: var(--nav-height);
   margin: 0 auto;
-  padding: 0 12px;
+  padding: 12px var(--page-padding);
 }
 
 header .header-brand {
   display: flex;
-  flex: 1 1 0%;
   align-items: center;
   min-width: 0;
   margin-right: auto;
@@ -35,103 +31,189 @@ header .header-brand {
 
 header .header-logo {
   display: inline-flex;
-  flex: 0 1 auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   max-width: 100%;
-  color: var(--text-color);
+  color: var(--heading-color);
   font-family: var(--heading-font-family);
-  font-size: var(--heading-font-size-m);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  line-height: 1.1;
   text-decoration: none;
 }
 
 header .header-logo img {
   display: block;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: auto;
-  max-width: clamp(72px, 28vw, 160px);
-  max-height: 48px;
+  max-width: clamp(72px, 20vw, 150px);
+  max-height: 44px;
   min-width: 0;
   object-fit: contain;
 }
 
 header .header-logo-text {
   min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(14px, 3.6vw, var(--heading-font-size-m));
-  letter-spacing: 0.06em;
-  line-height: 1.15;
-  text-transform: uppercase;
+  overflow-wrap: break-word;
+  line-height: 1.2;
 }
 
 header .header-utility-link {
   display: inline-flex;
-  flex: 0 1 auto;
   align-items: center;
   justify-content: center;
-  max-width: 45%;
-  min-height: 44px;
+  flex: 0 0 auto;
+  min-height: 42px;
   min-width: 0;
-  box-sizing: border-box;
-  border: 1px solid var(--light-color);
-  border-radius: 999px;
-  padding: 6px 10px;
-  background-color: var(--light-color);
-  color: var(--text-color);
-  font-size: clamp(12px, 2.8vw, var(--body-font-size-xs));
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius-control);
+  padding: 8px 18px;
+  background-color: var(--primary-color);
+  color: var(--surface-color);
+  font-size: var(--body-font-size-xs);
   font-weight: 600;
   line-height: 1.2;
-  overflow-wrap: anywhere;
   text-align: center;
   text-decoration: none;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-header .header-logo-link:hover,
-header .header-utility-link:hover {
-  color: var(--link-hover-color);
+header .header-nav {
+  order: 2;
+}
+
+header .header-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header .header-nav-link:any-link,
+header .header-nav-label {
+  color: var(--heading-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+header .header-nav-link:any-link {
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+header .header-nav-link:hover {
+  color: var(--primary-color);
   text-decoration: underline;
 }
 
 header .header-utility-link:hover {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--background-color);
+  border-color: var(--secondary-color);
+  background-color: var(--secondary-color);
+  color: var(--surface-color);
+  text-decoration: none;
 }
 
-header .header-logo-link:focus-visible,
-header .header-utility-link:focus-visible {
-  outline: 2px solid var(--link-color);
-  outline-offset: 4px;
+header .header-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--surface-color);
+  color: var(--primary-color);
+  cursor: pointer;
 }
 
-header .header-logo-link:focus-visible {
+header .header-menu-icon,
+header .header-menu-icon::before,
+header .header-menu-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
   border-radius: 2px;
+  background-color: currentcolor;
+  content: '';
 }
 
-header .header-utility-link:focus-visible {
-  border-radius: 999px;
+header .header-menu-icon {
+  position: relative;
 }
 
-@media (width >= 600px) {
+header .header-menu-icon::before,
+header .header-menu-icon::after {
+  position: absolute;
+  left: 0;
+}
+
+header .header-menu-icon::before {
+  top: -6px;
+}
+
+header .header-menu-icon::after {
+  top: 6px;
+}
+
+@media (width < 900px) {
   header .header-inner {
-    gap: 20px;
-    padding: 0 20px;
+    gap: var(--space-3);
+  }
+
+  header .header-menu-toggle {
+    display: inline-flex;
+    order: 1;
+  }
+
+  header .header-nav {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px var(--page-padding) 20px;
+    background: linear-gradient(110deg, var(--surface-color), var(--background-color));
+    box-shadow: var(--shadow-card);
+  }
+
+  header .header-inner.is-open .header-nav {
+    display: block;
+  }
+
+  header .header-nav ul {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  header .header-nav-link:any-link {
+    display: block;
+    padding: 12px 0;
+  }
+
+  header .header-utility-link {
+    margin-left: auto;
   }
 }
 
 @media (width >= 900px) {
-  header .header-inner {
-    gap: 24px;
-    padding: 0 32px;
+  header .header-brand {
+    flex: 0 0 auto;
+    margin-right: 0;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
+  header .header-nav {
+    margin-left: auto;
+  }
+
   header .header-utility-link {
-    transition: none;
+    margin-left: var(--space-3);
   }
 }

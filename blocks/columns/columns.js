@@ -1,10 +1,17 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 export default function decorate(block) {
+  const rows = [...block.children];
+  if (rows.length === 1) block.classList.add('columns-feature');
+  if (rows.length === 3) {
+    block.classList.add('columns-showcase');
+    block.closest('.section')?.classList.add('columns-showcase-section');
+  }
+
   const grid = document.createElement('div');
   grid.className = 'columns-grid';
 
-  [...block.children].forEach((row) => {
+  rows.forEach((row) => {
     const card = document.createElement('article');
     card.className = 'columns-card';
     moveInstrumentation(row, card);

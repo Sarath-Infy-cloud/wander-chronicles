@@ -93,11 +93,16 @@ function getHeaderFields(fragment) {
     !link.closest('ul, ol, li, nav') && hasValidHref(link.getAttribute('href'))
   ));
   const imageLink = logoImage?.closest('a');
+  const [logoTextRow, ...additionalTextRows] = getTextFields(fragment);
   const logoLink = imageLink && hasValidHref(imageLink.getAttribute('href'))
     ? imageLink
-    : links[0];
-  const utilityAction = links.find((link) => link !== logoLink);
-  const [logoTextRow, ...additionalTextRows] = getTextFields(fragment);
+    : links.find((link) => (
+      logoTextRow && link.textContent.trim() === logoTextRow.textContent.trim()
+    ));
+  const utilityAction = links.find((link) => (
+    link !== logoLink
+    && (link.classList.contains('button') || link.closest('.button-wrapper'))
+  )) || links.filter((link) => link !== logoLink).pop();
   let utilityLabelRow = null;
   if (additionalTextRows.length) {
     [utilityLabelRow] = additionalTextRows.slice(-1);
@@ -110,10 +115,10 @@ function getHeaderFields(fragment) {
     logoPicture: logoImage?.closest('picture'),
     logoText: logoTextRow?.textContent.trim() || logoLink?.textContent.trim() || '',
     logoHref: logoLink?.getAttribute('href') || '',
-    utilityLabel: utilityLabelRow?.textContent.trim()
+    utilityLabel: utilityAction?.textContent.trim()
       || utilityAction?.getAttribute('aria-label')?.trim()
       || utilityAction?.title?.trim()
-      || utilityAction?.textContent.trim()
+      || utilityLabelRow?.textContent.trim()
       || '',
     utilityHref: utilityAction?.getAttribute('href') || '',
     logoLinkElement: logoLink,
@@ -147,6 +152,15 @@ export default async function decorate(block) {
   }
 
   const fields = getHeaderFields(fragment);
+  const navigationLinks = [...fragment.querySelectorAll('a[href]')].filter((link) => (
+    link !== fields.logoLinkElement
+    && link !== fields.utilityLinkElement
+    && hasValidHref(link.getAttribute('href'))
+  ));
+  const authoredItems = [...fragment.querySelectorAll('ul > li, ol > li')];
+  const navigationItems = authoredItems.length
+    ? authoredItems
+    : navigationLinks;
 
   const headerContent = document.createElement('div');
   headerContent.className = 'header-inner';
@@ -191,6 +205,73 @@ export default async function decorate(block) {
 
   if (logo.childNodes.length) brand.append(logo);
   if (brand.childNodes.length) headerContent.append(brand);
+
+  if (navigationItems.length) {
+    const navigation = document.createElement('nav');
+    navigation.className = 'header-nav';
+    navigation.id = 'primary-navigation';
+    navigation.setAttribute('aria-label', 'Primary navigation');
+    const navigationList = document.createElement('ul');
+
+    navigationItems.forEach((entry) => {
+      const item = document.createElement('li');
+      const link = entry.matches('a')
+        ? entry
+        : entry.querySelector('a[href]');
+
+      if (entry.matches('li')) moveInstrumentation(entry, item);
+
+      if (link && hasValidHref(link.getAttribute('href'))) {
+        link.classList.remove('button', 'primary', 'secondary');
+        link.classList.add('header-nav-link');
+        item.append(link);
+      } else {
+        const label = document.createElement('span');
+        label.className = 'header-nav-label';
+        label.textContent = entry.textContent.trim();
+        item.append(label);
+      }
+
+      navigationList.append(item);
+    });
+
+    navigation.append(navigationList);
+
+    const menuToggle = document.createElement('button');
+    menuToggle.className = 'header-menu-toggle';
+    menuToggle.type = 'button';
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    menuToggle.setAttribute('aria-controls', navigation.id);
+    menuToggle.setAttribute('aria-expanded', 'false');
+    const menuIcon = document.createElement('span');
+    menuIcon.className = 'header-menu-icon';
+    menuIcon.setAttribute('aria-hidden', 'true');
+    menuToggle.append(menuIcon);
+
+    const closeNavigation = () => {
+      headerContent.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      headerContent.classList.toggle('is-open', !isOpen);
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    });
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeNavigation();
+    });
+    headerContent.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeNavigation();
+        menuToggle.focus();
+      }
+    });
+
+    headerContent.append(menuToggle, navigation);
+  }
 
   if (hasValidHref(fields.utilityHref) && fields.utilityLabel) {
     const utilityAction = fields.utilityLinkElement || document.createElement('a');
