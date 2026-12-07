@@ -44,7 +44,7 @@ export default function decorate(block) {
 
   cardRows.forEach((row) => {
     const fields = [...row.children];
-    const [imageRow, eyebrowRow, titleRow, descriptionRow, linkRow] = fields;
+    const [imageRow, eyebrowRow, titleRow, descriptionRow, ctaTextRow, ctaLinkRow] = fields;
     const item = document.createElement('li');
     const article = document.createElement('article');
     item.className = 'cards-grid-item';
@@ -93,18 +93,20 @@ export default function decorate(block) {
       content.append(description);
     }
 
-    const linkCell = getFieldCell(linkRow);
-    const authoredLink = linkCell?.matches('a')
-      ? linkCell
-      : linkCell?.querySelector('a');
-    const href = authoredLink?.getAttribute('href');
-    if (authoredLink && hasValidHref(href)) {
-      if (!authoredLink.textContent.trim()) {
-        authoredLink.textContent = authoredLink.title || href;
-      }
-      authoredLink.classList.add('button', 'primary', 'cards-card-link');
-      moveInstrumentation(linkRow, authoredLink);
-      content.append(authoredLink);
+    const ctaText = getFieldText(ctaTextRow);
+    const ctaLinkCell = getFieldCell(ctaLinkRow);
+    const authoredLink = ctaLinkCell?.matches('a')
+      ? ctaLinkCell
+      : ctaLinkCell?.querySelector('a');
+    const ctaUrl = authoredLink?.getAttribute('href') || getFieldText(ctaLinkRow);
+    if (ctaText && hasValidHref(ctaUrl)) {
+      const cta = document.createElement('a');
+      cta.className = 'button primary cards-card-cta';
+      cta.href = ctaUrl;
+      cta.textContent = ctaText;
+      moveInstrumentation(ctaTextRow, cta);
+      moveInstrumentation(ctaLinkRow, cta);
+      content.append(cta);
     }
 
     article.append(content);

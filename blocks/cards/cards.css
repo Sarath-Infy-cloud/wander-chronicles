@@ -118,20 +118,20 @@
   margin-bottom: 0;
 }
 
-.cards .cards-card-link {
+.cards .cards-card-cta {
   align-self: flex-start;
   margin-top: auto;
   border-radius: var(--radius-control);
 }
 
-.cards .cards-card-content .cards-card-link:any-link {
+.cards .cards-card-content .cards-card-cta:any-link {
   min-height: 32px;
   padding: 6px 12px;
   font-size: 10px;
 }
 
-.cards .cards-card-content .cards-card-link:any-link:hover,
-.cards .cards-card-content .cards-card-link:any-link:focus-visible {
+.cards .cards-card-content .cards-card-cta:any-link:hover,
+.cards .cards-card-content .cards-card-cta:any-link:focus-visible {
   text-decoration: none;
 }
 
@@ -155,7 +155,7 @@
 
   .cards .cards-card:hover,
   .cards .cards-card:focus-within,
-  .cards .cards-card-link:hover {
+  .cards .cards-card-cta:hover {
     transform: none;
   }
 }

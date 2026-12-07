@@ -180,9 +180,16 @@
         "valueType": "string"
       },
       {
-        "component": "aem-content",
-        "name": "link",
-        "label": "Link"
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaText",
+        "label": "CTA Button Text"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "ctaLink",
+        "label": "CTA Button Link"
       }
     ]
   },
