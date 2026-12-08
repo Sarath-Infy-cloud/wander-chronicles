@@ -3,6 +3,15 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const textFieldSelector = 'p, h1, h2, h3, h4, h5, h6, span, div';
+const navigationFallbacks = {
+  destinations: '/journeys',
+  experiences: '/#experiences',
+  'travel guide': '/#travel-guide',
+};
+
+function getNavigationFallback(label) {
+  return navigationFallbacks[label.trim().toLowerCase()];
+}
 
 function getFieldCell(row) {
   return row?.firstElementChild;
@@ -215,21 +224,32 @@ export default async function decorate(block) {
 
     navigationItems.forEach((entry) => {
       const item = document.createElement('li');
-      const link = entry.matches('a')
+      let link = entry.matches('a')
         ? entry
         : entry.querySelector('a[href]');
+      const label = entry.textContent.trim();
+      const fallbackHref = getNavigationFallback(label);
 
       if (entry.matches('li')) moveInstrumentation(entry, item);
+
+      if (link && fallbackHref
+        && (link.getAttribute('href') === '/' || !hasValidHref(link.getAttribute('href')))) {
+        link.setAttribute('href', fallbackHref);
+      } else if (!link && fallbackHref) {
+        link = document.createElement('a');
+        link.setAttribute('href', fallbackHref);
+        link.textContent = label;
+      }
 
       if (link && hasValidHref(link.getAttribute('href'))) {
         link.classList.remove('button', 'primary', 'secondary');
         link.classList.add('header-nav-link');
         item.append(link);
       } else {
-        const label = document.createElement('span');
-        label.className = 'header-nav-label';
-        label.textContent = entry.textContent.trim();
-        item.append(label);
+        const labelElement = document.createElement('span');
+        labelElement.className = 'header-nav-label';
+        labelElement.textContent = label;
+        item.append(labelElement);
       }
 
       navigationList.append(item);
