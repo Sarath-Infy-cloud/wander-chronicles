@@ -28,11 +28,27 @@
         {
           "component": "multiselect",
           "name": "style",
-          "label": "Style",
+          "label": "Section variation",
           "options": [
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Intro Section",
+              "value": "intro-section"
+            },
+            {
+              "name": "Featured Destination",
+              "value": "featured-destination"
+            },
+            {
+              "name": "Experience Section",
+              "value": "experience-section"
+            },
+            {
+              "name": "Instructions Section",
+              "value": "instructions-section"
             }
           ]
         }

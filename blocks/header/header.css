@@ -80,7 +80,7 @@ header .header-utility-link {
 }
 
 header .header-nav {
-  order: 2;
+  order: 1;
 }
 
 header .header-nav ul {
@@ -170,7 +170,12 @@ header .header-menu-icon::after {
     order: 1;
   }
 
+  header .header-brand {
+    flex: 1;
+  }
+
   header .header-nav {
+    order: 3;
     position: absolute;
     z-index: 2;
     top: 100%;
@@ -199,7 +204,8 @@ header .header-menu-icon::after {
   }
 
   header .header-utility-link {
-    margin-left: auto;
+    order: 2;
+    margin-left: 0;
   }
 }
 
@@ -214,6 +220,7 @@ header .header-menu-icon::after {
   }
 
   header .header-utility-link {
+    order: 2;
     margin-left: var(--space-3);
   }
 }

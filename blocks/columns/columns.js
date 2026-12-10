@@ -3,10 +3,7 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 export default function decorate(block) {
   const rows = [...block.children];
   if (rows.length === 1) block.classList.add('columns-feature');
-  if (rows.length === 3) {
-    block.classList.add('columns-showcase');
-    block.closest('.section')?.classList.add('columns-showcase-section');
-  }
+  if (rows.length === 3) block.classList.add('columns-showcase');
 
   const section = block.closest('.section');
   const hasSectionHeading = [...(section?.children || [])].some((child) => (
@@ -24,13 +21,19 @@ export default function decorate(block) {
     while (row.firstElementChild) card.append(row.firstElementChild);
 
     const cells = [...card.children];
-    const imageCell = cells.find((cell) => cell.querySelector('picture')) || cells[0];
-    const imageIndex = cells.indexOf(imageCell);
-    const imageAltCell = cells.length > 2 ? cells[imageIndex + 1] : null;
-    const contentCell = cells.find((cell) => cell !== imageCell && cell !== imageAltCell);
+    const imageCell = cells.find((cell) => cell.querySelector('picture, img'));
+    const imageAltCell = imageCell && cells.length > 2
+      ? cells[cells.indexOf(imageCell) + 1]
+      : null;
+    const contentCell = cells.find((cell) => cell !== imageCell
+      && cell !== imageAltCell
+      && (cell.textContent.trim() || cell.querySelector('a, h1, h2, h3, h4, h5, h6, p')));
     const image = imageCell?.querySelector('img');
 
-    imageCell?.classList.add('columns-image');
+    if (imageCell) {
+      imageCell.classList.add('columns-image');
+      card.classList.add('columns-card-has-image');
+    }
     if (imageAltCell) {
       const altText = imageAltCell.textContent.trim();
       if (image) {
