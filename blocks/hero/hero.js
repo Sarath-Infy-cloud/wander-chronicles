@@ -1,3 +1,4 @@
+import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
 function getFieldRow(block, index) {
@@ -48,30 +49,51 @@ export default function decorate(block) {
 
   const imageCell = getFieldCell(imageRow);
   const picture = imageCell?.querySelector('picture');
-  const image = picture?.querySelector('img') || imageCell?.querySelector('img');
+  let image = picture?.querySelector('img') || imageCell?.querySelector('img');
   let heroImage = picture;
 
-  if (picture) {
-    picture.classList.add('hero-image');
-    moveInstrumentation(imageRow, picture);
-    block.append(picture);
-  } else if (image) {
-    const fallbackPicture = document.createElement('picture');
-    fallbackPicture.className = 'hero-image';
-    image.replaceWith(fallbackPicture);
-    fallbackPicture.append(image);
-    moveInstrumentation(imageRow, fallbackPicture);
-    block.append(fallbackPicture);
-    heroImage = fallbackPicture;
+  const imageAlt = getFieldText(imageAltRow) || image?.alt || '';
+  if (image) {
+    const imageSrc = image.getAttribute('src');
+    if (imageSrc) {
+      const breakpoints = [
+        { media: '(min-width: 1200px)', width: '1600' },
+        { media: '(min-width: 600px)', width: '1200' },
+        { width: '750' },
+      ];
+      const optimizedPicture = createOptimizedPicture(imageSrc, imageAlt, true, breakpoints);
+      const sourceUrl = new URL(imageSrc, window.location.href);
+      const avifSources = document.createDocumentFragment();
+      breakpoints.forEach(({ media, width }) => {
+        const source = document.createElement('source');
+        if (media) source.media = media;
+        source.type = 'image/avif';
+        source.srcset = `${sourceUrl.origin}${sourceUrl.pathname}?width=${width}&format=avif&optimize=medium`;
+        avifSources.append(source);
+      });
+      optimizedPicture.prepend(avifSources);
+      const optimizedImage = optimizedPicture.querySelector('img');
+      optimizedPicture.classList.add('hero-image');
+      optimizedImage.fetchPriority = 'high';
+      moveInstrumentation(imageRow, optimizedPicture);
+      if (picture) {
+        moveInstrumentation(picture, optimizedPicture);
+        picture.replaceWith(optimizedPicture);
+      } else {
+        image.replaceWith(optimizedPicture);
+      }
+      moveInstrumentation(image, optimizedImage);
+      image = optimizedImage;
+      heroImage = optimizedPicture;
+    } else if (picture) {
+      picture.classList.add('hero-image');
+      moveInstrumentation(imageRow, picture);
+    }
+    image.alt = imageAlt;
+    if (imageAltRow) moveInstrumentation(imageAltRow, image);
   }
 
-  const imageAlt = getFieldText(imageAltRow);
-  if (image) {
-    if (imageAltRow) {
-      image.alt = imageAlt;
-      moveInstrumentation(imageAltRow, image);
-    }
-  }
+  if (heroImage) block.append(heroImage);
 
   const eyebrowText = getFieldText(eyebrowRow);
   if (eyebrowText) {
